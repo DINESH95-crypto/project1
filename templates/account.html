@@ -1,0 +1,13 @@
+{% load static %}
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+<section>
+  <h2>My account</h2>
+  <form method="post" action="{% url 'logout' %}">
+    {% csrf_token %}
+    <p>Name: {{ user.username }}</p>
+    <p>Chosen plan: {{ member.plan|default:"None" }}</p>
+    <button class="btn">Log out</button>
+    <p><a href="{% url 'home' %}">Back to home</a></p>
+  </form>
+</section>

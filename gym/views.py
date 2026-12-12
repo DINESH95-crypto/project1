@@ -19,3 +19,20 @@ def enquiry(request):
     e = form.save()
     text = f"Hi FitZone, I'm {e.name} ({e.phone}). I'm interested in the {e.plan} plan."
     return JsonResponse({"whatsapp": f"https://wa.me/{settings.GYM_WHATSAPP}?text={quote(text)}"})
+from django.contrib.auth import login
+from django.contrib.auth.decorators import login_required
+from django.shortcuts import redirect
+from .forms import SignupForm
+from .models import Member
+
+def signup(request):
+    form = SignupForm(request.POST or None)
+    if request.method == "POST" and form.is_valid():
+        login(request, form.save())
+        return redirect("account")
+    return render(request, "auth.html", {"form": form, "title": "Sign up"})
+
+@login_required
+def account(request):
+    member = Member.objects.filter(user=request.user).first()
+    return render(request, "account.html", {"member": member})

@@ -12,7 +12,13 @@
 <header class="topbar">
   <div class="logo">Fit<span>Zone</span></div>
   <button id="menu" aria-label="Open menu" aria-expanded="false">☰</button>
-  <nav><a href="#classes">Classes</a><a href="#facilities">Facilities</a><a href="#trainers">Trainers</a><a href="#timetable">Timetable</a><a href="#bmi">BMI</a><a href="#plans">Plans</a><a href="#join">Join</a></nav>
+  <nav>{% if user.is_authenticated %}
+    <a href="{% url 'account' %}">My account</a>
+  {% else %}
+    <a href="{% url 'login' %}">Log in</a>
+    <a href="{% url 'signup' %}">Sign up</a>
+  {% endif %}
+    <a href="#classes">Classes</a><a href="#facilities">Facilities</a><a href="#trainers">Trainers</a><a href="#timetable">Timetable</a><a href="#bmi">BMI</a><a href="#plans">Plans</a><a href="#join">Join</a></nav>
 </header>
 
 <div class="hero">

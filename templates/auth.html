@@ -1,0 +1,12 @@
+{% load static %}
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+<section>
+  <h2>{{ title }}</h2>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button class="btn">{{ title }}</button>
+    <p><a href="{% url 'home' %}">Back to home</a></p>
+  </form>
+</section>

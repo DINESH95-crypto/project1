@@ -36,3 +36,5 @@ class LoginRecordAdmin(admin.ModelAdmin):
 
     def has_delete_permission(self, request, obj=None):
         return False
+from .models import Member
+admin.site.register(Member)

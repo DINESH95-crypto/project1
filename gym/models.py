@@ -30,3 +30,9 @@ class LoginRecord(models.Model):
 
     def __str__(self):
         return f"{self.username} {self.event}"
+class Member(models.Model):
+    user = models.OneToOneField("auth.User", on_delete=models.CASCADE)
+    plan = models.CharField(max_length=10, choices=Enquiry.PLANS)
+
+    def __str__(self):
+        return f"{self.user.username} ({self.plan})"
