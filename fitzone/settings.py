@@ -2,7 +2,7 @@ from pathlib import Path
 BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = "dev-only-change-before-deploying"
 DEBUG = True
-ALLOWED_HOSTS = ["127.0.0.1", "localhost"]
+ALLOWED_HOSTS = ["127.0.0.1", "localhost",".pythonanywhere.com"]
 INSTALLED_APPS = [f"django.contrib.{a}" for a in
     ("admin", "auth", "contenttypes", "sessions", "messages", "staticfiles")] + ["gym"]
 MIDDLEWARE = [
@@ -28,7 +28,7 @@ AUTH_PASSWORD_VALIDATORS = [{"NAME": "django.contrib.auth.password_validation.Mi
 TIME_ZONE = "Asia/Kolkata"
 USE_TZ = True
 STATIC_URL = "static/"
-STATICFILES_DIRS = [BASE_DIR / "static"]
+STATICFILES_DIRS = [BASE_DIR / "staticfiles"]
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 GYM_WHATSAPP = "91XXXXXXXXXX"  # gym's WhatsApp number
 LOGIN_URL = "login"
